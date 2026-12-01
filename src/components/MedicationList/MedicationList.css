@@ -1,0 +1,81 @@
+.medication-list {
+  padding: 24px 32px;
+  background-color: #f5f7fa;
+  color: #1b1f2a;
+}
+
+.medication-list__header {
+  margin: 0 0 8px;
+  color: #141828;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 130%;
+}
+
+.medication-list__text {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #56627d;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 130%;
+}
+
+.medication-list__table-wrapper {
+  overflow-x: auto;
+  background-color: #ffffff;
+  border: 1px solid #e0e3eb;
+  border-radius: 8px;
+}
+
+.medication-list__table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.medication-list__th {
+  padding: 7.5px 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #1b1f2a;
+  border-bottom: 1px solid #e0e3eb;
+  white-space: nowrap;
+}
+
+.medication-list__empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.medication-list__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.medication-list__link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.medication-list__link:hover {
+  text-decoration: underline;
+}
+
+.medication:last-child {
+  border-bottom: 1px solid #e0e3eb;
+}
+
+@media (max-width: 768px) {
+  .medication-list {
+    padding: 16px;
+  }
+}

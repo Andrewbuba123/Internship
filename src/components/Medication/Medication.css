@@ -1,0 +1,100 @@
+.medication__cell {
+  height: 60px;
+  padding: 0;
+  vertical-align: middle;
+  border-bottom: 1px solid #e0e3eb;
+  color: #3d4659;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.medication:last-child .medication__cell {
+  border-bottom: none;
+}
+
+.medication__name {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.medication__name:hover {
+  text-decoration: underline;
+}
+
+.medication__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.medication__badge--success {
+  color: #1f9d55;
+  background-color: #e6f6ec;
+}
+
+.medication__badge--failure {
+  color: #e53935;
+  background-color: #fdecec;
+}
+
+.medication__process {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 120px;
+}
+
+.medication__process-label {
+  font-size: 14px;
+  color: #3d4659;
+}
+
+.medication__process-track {
+  height: 4px;
+  border-radius: 2px;
+  background-color: #e3e6ee;
+  overflow: hidden;
+}
+
+.medication__process-bar {
+  height: 100%;
+  background-color: #2db82d;
+}
+
+.medication__status {
+  display: flex;
+  gap: 4px;
+  width: 140px;
+  margin-top: 37px;
+  margin-bottom: 19px;
+}
+
+.medication__segment {
+  height: 4px;
+  border-radius: 2px;
+  flex-basis: 0;
+  flex-shrink: 1;
+}
+
+.medication__segment--blue {
+  background-color: #1e9bff;
+}
+
+.medication__segment--red {
+  background-color: #e53935;
+}
+
+.medication__segment--orange {
+  background-color: #f5821f;
+}
+
+.medication__segment--green {
+  background-color: #2eb82e;
+}
