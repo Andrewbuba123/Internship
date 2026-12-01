@@ -2,7 +2,7 @@ import ReactDOM from "react-dom/client";
 import { StrictMode } from "react";
 import App from "./components/App/App";
 import "./main.css";
-
+import { BrowserRouter } from "react-router-dom";
 
 const rootElement = document.getElementById("root");
 
@@ -14,6 +14,8 @@ const reactRoot = ReactDOM.createRoot(rootElement);
 
 reactRoot.render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

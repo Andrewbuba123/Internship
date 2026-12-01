@@ -27,6 +27,14 @@
   height: 24px;
 }
 
+.header__nav-item > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
 .header__nav-link {
   font-family: "Inter", sans-serif;
   font-weight: 500;

@@ -7,26 +7,35 @@ import themeIcon from '../../assets/icons/light-up.svg';
 import bellIcon from '../../assets/icons/bell-notification.svg';
 import menuIcon from '../../assets/icons/menu-grid.svg';
 import avatarImage from '../../assets/images/frame.png';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
   return (
     <header className="header">
       <ul className="header__nav-list">
         <li className="header__nav-item">
-          <img src={homeIcon} alt="Home" className="header__nav-icon" />
-          <span className="header__nav-link">Home</span>
+          <Link to="/">
+            <img src={homeIcon} alt="Home" className="header__nav-icon" />
+            <span className="header__nav-link">Home</span>
+          </Link>
         </li>
         <li className="header__nav-item">
-          <img src={gridIcon} alt="Tables" className="header__nav-icon" />
-          <span className="header__nav-link">Tables</span>
+          <Link to="/tables">
+            <img src={gridIcon} alt="Tables" className="header__nav-icon" />
+            <span className="header__nav-link">Tables</span>
+          </Link>
         </li>
         <li className="header__nav-item">
-          <img src={schemeIcon} alt="Process" className="header__nav-icon" />
-          <span className="header__nav-link">Process</span>
+          <Link to="/process">
+            <img src={schemeIcon} alt="Process" className="header__nav-icon" />
+            <span className="header__nav-link">Process</span>
+          </Link>
         </li>
         <li className="header__nav-item">
-          <img src={billIcon} alt="Documentation" className="header__nav-icon" />
-          <span className="header__nav-link">Documentation</span>
+          <Link to="/documentation">
+            <img src={billIcon} alt="Documentation" className="header__nav-icon" />
+            <span className="header__nav-link">Documentation</span>
+          </Link>
         </li>
       </ul>
       <div className="header__actions">
