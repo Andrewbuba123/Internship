@@ -1,11 +1,11 @@
 .medication__cell {
   height: 60px;
-  padding: 0;
+  padding: 0 12px;
   vertical-align: middle;
   border-bottom: 1px solid #e0e3eb;
   color: #3d4659;
   font-size: 14px;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .medication:last-child .medication__cell {
@@ -72,8 +72,6 @@
   display: flex;
   gap: 4px;
   width: 140px;
-  margin-top: 37px;
-  margin-bottom: 19px;
 }
 
 .medication__segment {

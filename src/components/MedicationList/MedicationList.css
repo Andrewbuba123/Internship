@@ -1,4 +1,5 @@
 .medication-list {
+  flex: 1;
   padding: 24px 32px;
   background-color: #f5f7fa;
   color: #1b1f2a;
@@ -36,7 +37,7 @@
 }
 
 .medication-list__th {
-  padding: 7.5px 0;
+  padding: 7.5px 12px;
   text-align: left;
   font-size: 14px;
   font-weight: 500;
@@ -44,6 +45,31 @@
   color: #1b1f2a;
   border-bottom: 1px solid #e0e3eb;
   white-space: nowrap;
+}
+
+.medication-list__th:nth-child(1) {
+  width: 20%;
+}
+
+.medication-list__th:nth-child(2) {
+  width: 22%;
+}
+
+.medication-list__th:nth-child(3),
+.medication-list__th:nth-child(4) {
+  width: 10%;
+}
+
+.medication-list__th:nth-child(5) {
+  width: 10%;
+}
+
+.medication-list__th:nth-child(6) {
+  width: 14%;
+}
+
+.medication-list__th:nth-child(7) {
+  width: 14%;
 }
 
 .medication-list__empty {
