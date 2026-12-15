@@ -1,0 +1,36 @@
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.home-hero__eyebrow {
+  margin: 0;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-hero__title {
+  margin: 0;
+  color: #1b1f2a;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 120%;
+}
+
+.home-hero__text {
+  margin: 4px 0 0;
+  color: #56627d;
+  font-size: 16px;
+  line-height: 160%;
+}
+
+@media (max-width: 768px) {
+  .home-hero__title {
+    font-size: 24px;
+  }
+}
