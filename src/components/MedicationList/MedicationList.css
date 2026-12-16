@@ -90,7 +90,12 @@
 .medication-list__link {
   color: #2563eb;
   text-decoration: none;
+  background-color: inherit;
+  cursor: pointer;
+  border: none;
 }
+
+
 
 .medication-list__link:hover {
   text-decoration: underline;
