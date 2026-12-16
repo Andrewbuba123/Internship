@@ -1,0 +1,374 @@
+.tables-page {
+  padding: 24px;
+  color: #1f2937;
+}
+
+.tables-page__title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.tables-page__subtitle,
+.tables-status {
+  margin: 0 0 50px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.tables-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 44px;
+  margin: 0;
+  padding: 0 44px 24px 0;
+  list-style: none;
+}
+
+.tables-summary__item {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border-radius: 8px;
+  background-color: inherit;
+}
+
+.tables-summary__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.tables-summary__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 52px;
+}
+
+.tables-summary__icon-bg {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.tables-summary__icon-circle {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tables-summary__icon-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tables-summary__symbol {
+  position: relative;
+  z-index: 1;
+}
+
+.tables-summary__icon-circle--row {
+  gap: 3px;
+}
+
+.tables-summary__icon-circle--stack {
+  position: absolute;
+}
+
+.tables-summary__icon-circle--stack .tables-summary__symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tables-summary__symbol--mirrored {
+  transform: translate(-50%, -50%) scaleX(-1) !important;
+}
+
+.tables-summary__item--awaiting .tables-summary__dot {
+  background-color: #dcfce7;
+}
+
+.tables-summary__item--on-hold .tables-summary__dot {
+  background-color: #fef3c7;
+}
+
+.tables-summary__item--stopped .tables-summary__dot {
+  background-color: #fee2e2;
+}
+
+.tables-summary__count {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tables-summary__label {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.tables-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.tables-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tables-main > .dashboard-card {
+  flex: 1;
+  min-height: 0;
+}
+
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 250px);
+  gap: 16px;
+}
+
+.tables-grid .dashboard-chart__svg {
+  min-height: 80px;
+}
+
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e0e3eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.dashboard-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dashboard-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dashboard-card__subtitle,
+.tables-note {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.tables-metric {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.tables-date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tables-date-input {
+  padding: 6px 10px;
+  border: 1px solid #d0d5e0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: #3d4659;
+  background-color: #ffffff;
+}
+
+.tables-date-range__separator {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.tables-year-select {
+  padding: 6px 10px;
+  border: 1px solid #d0d5e0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  background-color: #ffffff;
+}
+
+.tables-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.tables-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tables-legend__swatch {
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.tables-legend__value {
+  margin-left: auto;
+  color: #6b7280;
+}
+
+.dashboard-chart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.dashboard-chart__svg {
+  flex: 1;
+  width: 100%;
+  min-height: 160px;
+  overflow: visible;
+}
+
+.tables-main > .dashboard-card .dashboard-chart__svg {
+  min-height: 200px;
+}
+
+.dashboard-chart__grid {
+  stroke: #e0e3eb;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dashboard-chart__line--dashed {
+  stroke-dasharray: 2 4;
+}
+
+.dashboard-chart__line {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dashboard-chart__bar {
+  fill: #3b6ef6;
+  rx: 3;
+}
+
+.dashboard-chart__labels {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.tables-donut-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+}
+
+.tables-donut-body .tables-legend {
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-donut {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+}
+
+.dashboard-donut__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.dashboard-donut__track,
+.dashboard-donut__segment {
+  fill: none;
+  stroke-width: 10;
+}
+
+.dashboard-donut__track {
+  stroke: #e3e6ee;
+}
+
+.dashboard-donut__segment--1 { stroke: #9bb8f5; }
+.dashboard-donut__segment--2 { stroke: #6b93f0; }
+.dashboard-donut__segment--3 { stroke: #3b6ef6; }
+.dashboard-donut__segment--4 { stroke: #1a5fb4; }
+
+.dashboard-donut__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .tables-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tables-grid {
+    grid-template-rows: none;
+  }
+
+  .tables-grid .dashboard-chart__svg {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tables-page {
+    padding: 16px;
+  }
+
+  .tables-grid {
+    grid-template-columns: 1fr;
+  }
+}

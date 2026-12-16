@@ -6,6 +6,7 @@ import Header from "../Header/Header";
 import HomePage from "../HomePage/HomePage";
 import DocumentationPage from "../DocumentationPage/DocumentationPage";
 import MedicationPage from "../DocumentationPage/MedicationPage";
+import TablesPage from "../TablesPage/TablesPage";
 
 export default function App() {
   return (
@@ -42,6 +43,15 @@ export default function App() {
         element={
           <Layout>
             <MedicationPage />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/tables"
+        element={
+          <Layout>
+            <TablesPage />
           </Layout>
         }
       />
