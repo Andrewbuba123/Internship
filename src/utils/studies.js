@@ -4,7 +4,7 @@ export const TOTAL_PHASES = 4;
 const DATE_OPTIONS = { month: "short", day: "numeric", year: "numeric" };
 const MONTH_OPTIONS = { month: "short", year: "numeric" };
 
-export function formatStudyDate(dateString) {
+function formatStudyDate(dateString) {
   if (!dateString) {
     return "—";
   }
@@ -69,14 +69,16 @@ export function mapStudyToMedication(study) {
   const currentPhase = getCurrentPhase(phases);
 
   return {
-    id: section.identificationModule.nctId,
+    id: section.identificationModule?.nctId,
     name:
       section.armsInterventionsModule?.interventions?.[0]?.name ??
-      section.identificationModule.briefTitle,
-    location: section.sponsorCollaboratorsModule.leadSponsor.name,
-    startDate: formatStudyDate(section.statusModule.startDateStruct?.date),
-    endDate: formatStudyDate(section.statusModule.completionDateStruct?.date),
-    isSuccessful: section.statusModule.overallStatus === "COMPLETED",
+      section.identificationModule?.briefTitle ??
+      UNKNOWN_VALUE,
+    location:
+      section.sponsorCollaboratorsModule?.leadSponsor?.name ?? UNKNOWN_VALUE,
+    startDate: formatStudyDate(section.statusModule?.startDateStruct?.date),
+    endDate: formatStudyDate(section.statusModule?.completionDateStruct?.date),
+    isSuccessful: section.statusModule?.overallStatus === "COMPLETED",
     process: { current: currentPhase, total: TOTAL_PHASES },
     statusSegments: Array.from({ length: TOTAL_PHASES }, (_, index) => ({
       color: index < currentPhase ? "green" : "orange",
