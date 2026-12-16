@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Medication.css";
 
 function getPercent(current, total) {
@@ -9,6 +10,7 @@ function getPercent(current, total) {
 
 export default function Medication({ medication }) {
   const {
+    id,
     name,
     location,
     startDate,
@@ -23,7 +25,13 @@ export default function Medication({ medication }) {
   return (
     <tr className="medication">
       <td className="medication__cell">
-        <a href="#" className="medication__name">{name}</a>
+        <Link
+          to={`/documentation/${id}`}
+          state={{ from: "/process" }}
+          className="medication__name"
+        >
+          {name}
+        </Link>
       </td>
       <td className="medication__cell">{location}</td>
       <td className="medication__cell">{startDate}</td>

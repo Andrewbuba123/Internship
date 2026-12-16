@@ -1,0 +1,87 @@
+.documentation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #e0e3eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #3d4659;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.documentation-card:hover,
+.documentation-card:focus-visible {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.documentation-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.documentation-card__name {
+  margin: 0;
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.documentation-card__phase {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: #e8f0ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.documentation-card__location {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.documentation-card__progress {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #e3e6ee;
+  overflow: hidden;
+}
+
+.documentation-card__progress-bar {
+  height: 100%;
+  border-radius: 3px;
+  background-color: #2db82d;
+}
+
+.documentation-card__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.documentation-card__date dt {
+  color: #7a8294;
+}
+
+.documentation-card__date dd {
+  margin: 2px 0 0;
+  color: #3d4659;
+}
+
+.documentation-card__more {
+  margin-top: auto;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 500;
+}

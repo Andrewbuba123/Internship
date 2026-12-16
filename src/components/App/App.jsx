@@ -4,6 +4,8 @@ import { medications } from "../../data/medications";
 import { Route, Routes } from "react-router-dom";
 import Header from "../Header/Header";
 import HomePage from "../HomePage/HomePage";
+import DocumentationPage from "../DocumentationPage/DocumentationPage";
+import MedicationPage from "../DocumentationPage/MedicationPage";
 
 export default function App() {
   return (
@@ -25,6 +27,24 @@ export default function App() {
           </Layout>
         }
       ></Route>
+
+      <Route
+        path="/documentation"
+        element={
+          <Layout>
+            <DocumentationPage />
+          </Layout>
+        }
+      ></Route>
+
+      <Route
+        path="/documentation/:id"
+        element={
+          <Layout>
+            <MedicationPage />
+          </Layout>
+        }
+      />
     </Routes>
   );
 }
