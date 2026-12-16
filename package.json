@@ -20,6 +20,6 @@
   },
   "scripts": {
     "dev": "webpack serve",
-    "build": "webpack"
+    "build": "webpack --mode production"
   }
 }
