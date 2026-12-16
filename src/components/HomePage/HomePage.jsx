@@ -10,9 +10,9 @@ const HOME_CARDS = [
 
 export default function HomePage() {
   return (
-    <div className="homepage">
+    <div className="home-page">
       <HomeHero />
-      <div className="homepage__cards">
+      <div className="home-page__cards">
         {HOME_CARDS.map((card) => (
           <HomeCard
             key={card.id}

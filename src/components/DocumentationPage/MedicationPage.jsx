@@ -26,9 +26,9 @@ export default function MedicationPage() {
     [data],
   );
 
-  if (isLoading) return <p className="documentation__status">Loading...</p>;
+  if (isLoading) return <p className="documentation-page__status">Loading...</p>;
   if (error) {
-    return <p className="documentation__status">Failed to load data.</p>;
+    return <p className="documentation-page__status">Failed to load data.</p>;
   }
   if (!details) return null;
 

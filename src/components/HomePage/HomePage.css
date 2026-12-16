@@ -1,4 +1,4 @@
-.homepage {
+.home-page {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -7,14 +7,14 @@
   background-color: #f5f7fa;
 }
 
-.homepage__cards {
+.home-page__cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   align-content: start;
 }
 
-.homepage__el {
+.home-page__el {
   display: flex;
   border: 1px solid #e0e3eb;
   border-radius: 12px;
@@ -26,7 +26,7 @@
     border-color 0.2s ease;
 }
 
-.homepage__el > a {
+.home-page__el > a {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -37,22 +37,22 @@
   border-radius: 12px;
 }
 
-.homepage__el:hover {
+.home-page__el:hover {
   transform: translateY(-4px);
   border-color: #9bb8f5;
   box-shadow: 0 12px 24px rgba(20, 24, 40, 0.08);
 }
 
-.homepage__el:focus-within {
+.home-page__el:focus-within {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 }
 
-.homepage__el > a:focus-visible {
+.home-page__el > a:focus-visible {
   outline: none;
 }
 
-.homepage__heading {
+.home-page__heading {
   margin: 0;
   color: #1b1f2a;
   font-size: 20px;
@@ -61,52 +61,52 @@
   transition: color 0.2s ease;
 }
 
-.homepage__heading::after {
+.home-page__heading::after {
   content: "›";
   display: inline-block;
   margin-left: 4px;
   transition: transform 0.2s ease;
 }
 
-.homepage__text {
+.home-page__text {
   margin: 0;
   color: #56627d;
   font-size: 14px;
   line-height: 150%;
 }
 
-.homepage__el:hover .homepage__heading {
+.home-page__el:hover .home-page__heading {
   color: #2563eb;
 }
 
-.homepage__el:hover .homepage__heading::after {
+.home-page__el:hover .home-page__heading::after {
   transform: translateX(4px);
 }
 
 @media (max-width: 1024px) {
-  .homepage__cards {
+  .home-page__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .homepage {
+  .home-page {
     padding: 24px 16px;
   }
 
-  .homepage__cards {
+  .home-page__cards {
     grid-template-columns: 1fr;
   }
 
-  .homepage__el:hover {
+  .home-page__el:hover {
     transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .homepage__el,
-  .homepage__heading,
-  .homepage__heading::after {
+  .home-page__el,
+  .home-page__heading,
+  .home-page__heading::after {
     transition: none;
   }
 }
