@@ -1,11 +1,10 @@
-.medication-list {
+.process-page {
   flex: 1;
   padding: 24px 32px;
-  background-color: #f5f7fa;
   color: #1b1f2a;
 }
 
-.medication-list__header {
+.process-page__header {
   margin: 0 0 8px;
   color: #141828;
   font-size: 24px;
@@ -13,7 +12,7 @@
   line-height: 130%;
 }
 
-.medication-list__text {
+.process-page__text {
   display: inline-block;
   margin-bottom: 20px;
   color: #56627d;
@@ -22,63 +21,64 @@
   line-height: 130%;
 }
 
-.medication-list__table-wrapper {
+.process-table__wrapper {
   overflow-x: auto;
-  background-color: #ffffff;
-  border: 1px solid #e0e3eb;
-  border-radius: 8px;
 }
 
-.medication-list__table {
+.process-table__header {
+  border-bottom: 1px solid #e0e3eb;
+  border-top: 1px solid #e0e3eb;
+}
+
+.process-table__table {
   width: 100%;
   min-width: 960px;
   border-collapse: collapse;
   font-size: 14px;
 }
 
-.medication-list__th {
+.process-table__th {
   padding: 7.5px 12px;
   text-align: left;
   font-size: 14px;
   font-weight: 500;
   text-transform: uppercase;
   color: #1b1f2a;
-  border-bottom: 1px solid #e0e3eb;
   white-space: nowrap;
 }
 
-.medication-list__th:nth-child(1) {
+.process-table__th:nth-child(1) {
   width: 20%;
 }
 
-.medication-list__th:nth-child(2) {
+.process-table__th:nth-child(2) {
   width: 22%;
 }
 
-.medication-list__th:nth-child(3),
-.medication-list__th:nth-child(4) {
+.process-table__th:nth-child(3),
+.process-table__th:nth-child(4) {
   width: 10%;
 }
 
-.medication-list__th:nth-child(5) {
+.process-table__th:nth-child(5) {
   width: 10%;
 }
 
-.medication-list__th:nth-child(6) {
+.process-table__th:nth-child(6) {
   width: 14%;
 }
 
-.medication-list__th:nth-child(7) {
+.process-table__th:nth-child(7) {
   width: 14%;
 }
 
-.medication-list__empty {
+.process-page__empty {
   padding: 32px 16px;
   text-align: center;
   color: #6b7280;
 }
 
-.medication-list__footer {
+.process-table__footer {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -87,7 +87,7 @@
   color: #6b7280;
 }
 
-.medication-list__link {
+.process-table__link {
   color: #2563eb;
   text-decoration: none;
   background-color: inherit;
@@ -95,18 +95,16 @@
   border: none;
 }
 
-
-
-.medication-list__link:hover {
+.process-table__link:hover {
   text-decoration: underline;
 }
 
-.medication:last-child {
+.process-row:last-child {
   border-bottom: 1px solid #e0e3eb;
 }
 
 @media (max-width: 768px) {
-  .medication-list {
+  .process-page {
     padding: 16px;
   }
 }

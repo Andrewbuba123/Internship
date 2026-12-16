@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import "./DocumentationCard.css";
 
@@ -17,7 +18,7 @@ function getPhaseLabel(current, total) {
   return `Phase ${current} of ${total}`;
 }
 
-export default function DocumentationCard({ medication }) {
+function DocumentationCard({ medication }) {
   const { id, name, location, startDate, endDate, process } = medication;
   const percent = getProgressPercent(process.current, process.total);
 
@@ -61,3 +62,5 @@ export default function DocumentationCard({ medication }) {
     </Link>
   );
 }
+
+export default memo(DocumentationCard);

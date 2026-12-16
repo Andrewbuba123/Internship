@@ -1,5 +1,8 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
-import "./Medication.css";
+import "./ProcessRow.css";
+
+const PROCESS_PAGE_PATH = "/process";
 
 function getPercent(current, total) {
   if (!total) {
@@ -8,7 +11,7 @@ function getPercent(current, total) {
   return Math.round((current / total) * 100);
 }
 
-export default function Medication({ medication }) {
+function ProcessRow({ medication }) {
   const {
     id,
     name,
@@ -23,43 +26,43 @@ export default function Medication({ medication }) {
   const badgeModifier = isSuccessful ? "success" : "failure";
 
   return (
-    <tr className="medication">
-      <td className="medication__cell">
+    <tr className="process-row">
+      <td className="process-row__cell">
         <Link
           to={`/documentation/${id}`}
-          state={{ from: "/process" }}
-          className="medication__name"
+          state={{ from: PROCESS_PAGE_PATH }}
+          className="process-row__name"
         >
           {name}
         </Link>
       </td>
-      <td className="medication__cell">{location}</td>
-      <td className="medication__cell">{startDate}</td>
-      <td className="medication__cell">{endDate}</td>
-      <td className="medication__cell">
+      <td className="process-row__cell">{location}</td>
+      <td className="process-row__cell">{startDate}</td>
+      <td className="process-row__cell">{endDate}</td>
+      <td className="process-row__cell">
         <span
-          className={`medication__badge medication__badge--${badgeModifier}`}
+          className={`process-row__badge process-row__badge--${badgeModifier}`}
           aria-label={isSuccessful ? "Successful reaction" : "Failed reaction"}
         >
           {isSuccessful ? "✓" : "✕"}
         </span>
       </td>
-      <td className="medication__cell">
-        <div className="medication__process">
-          <span className="medication__process-label">
+      <td className="process-row__cell">
+        <div className="process-row__process">
+          <span className="process-row__process-label">
             {`${processCount.current} / ${processCount.total}`}
           </span>
-          <div className="medication__process-track">
-            <div className="medication__process-bar" style={{ width: `${percent}%` }} />
+          <div className="process-row__process-track">
+            <div className="process-row__process-bar" style={{ width: `${percent}%` }} />
           </div>
         </div>
       </td>
-      <td className="medication__cell">
-        <div className="medication__status">
+      <td className="process-row__cell">
+        <div className="process-row__status">
           {statusSegments.map((segment, index) => (
             <span
               key={index}
-              className={`medication__segment medication__segment--${segment.color}`}
+              className={`process-row__segment process-row__segment--${segment.color}`}
               style={{ flexGrow: segment.length }}
             />
           ))}
@@ -68,3 +71,5 @@ export default function Medication({ medication }) {
     </tr>
   );
 }
+
+export default memo(ProcessRow);

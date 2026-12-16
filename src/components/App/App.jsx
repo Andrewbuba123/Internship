@@ -1,6 +1,5 @@
 import Layout from "../Layout/Layout";
-import MedicationList from "../MedicationList/MedicationList";
-import { medications } from "../../data/medications";
+import ProcessPage from "../ProcessPage/ProcessPage";
 import { Route, Routes } from "react-router-dom";
 import Header from "../Header/Header";
 import HomePage from "../HomePage/HomePage";
@@ -15,7 +14,7 @@ export default function App() {
         path="/process"
         element={
           <Layout>
-            <MedicationList medications={medications} />
+            <ProcessPage />
           </Layout>
         }
       ></Route>
