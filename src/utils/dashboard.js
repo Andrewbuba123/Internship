@@ -10,7 +10,9 @@ const ON_HOLD_STATUSES = ["SUSPENDED"];
 const STOPPED_STATUSES = ["TERMINATED", "WITHDRAWN"];
 const COMPLETED_STATUS = "COMPLETED";
 const YEARS_SHOWN = 8;
-const DEFAULT_RANGE_DAYS = 30;
+const DEFAULT_RANGE_YEARS = 1;
+const DAILY_MAX_DAYS = 62;
+const WEEKLY_MAX_DAYS = 370;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const FULL_DATE_LENGTH = 10;
 const MONTH_LABELS = [
@@ -99,14 +101,12 @@ export function getDateBounds(studies) {
   return { min: dayKeys[0], max: dayKeys[dayKeys.length - 1] };
 }
 
-export function getDefaultRange(studies) {
-  const today = toDayKey(Date.now());
-  const pastStarts = studies
-    .map(getStartDate)
-    .filter((dayKey) => isFullDate(dayKey) && dayKey <= today)
-    .sort();
-  const to = pastStarts.length > 0 ? pastStarts[pastStarts.length - 1] : today;
-  const from = toDayKey(parseDay(to) - DEFAULT_RANGE_DAYS * DAY_MS);
+export function getDefaultRange() {
+  const now = new Date();
+  const to = toDayKey(now.getTime());
+  const from = toDayKey(
+    Date.UTC(now.getUTCFullYear() - DEFAULT_RANGE_YEARS, now.getUTCMonth(), now.getUTCDate()),
+  );
   return { from, to };
 }
 
@@ -130,36 +130,85 @@ function buildSummary(studies) {
   ];
 }
 
-function buildDaily(studies, range) {
+function chooseGranularity(dayCount) {
+  if (dayCount <= DAILY_MAX_DAYS) return "day";
+  if (dayCount <= WEEKLY_MAX_DAYS) return "week";
+  return "month";
+}
+
+function getBucketTime(dayTime, granularity) {
+  const date = new Date(dayTime);
+  if (granularity === "month") {
+    return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1);
+  }
+  if (granularity === "week") {
+    const mondayOffset = (date.getUTCDay() + 6) % 7;
+    return dayTime - mondayOffset * DAY_MS;
+  }
+  return dayTime;
+}
+
+function formatBucketLabel(bucketTime, granularity) {
+  if (granularity === "month") {
+    const date = new Date(bucketTime);
+    return `${MONTH_LABELS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  }
+  return formatDayLabel(bucketTime);
+}
+
+function buildTimeline(studies, range) {
   const fromTime = parseDay(range.from);
   const toTime = parseDay(range.to);
   if (Number.isNaN(fromTime) || Number.isNaN(toTime) || fromTime > toTime) {
-    return [];
+    return { granularity: "day", buckets: [] };
   }
 
+  const dayCount = Math.round((toTime - fromTime) / DAY_MS) + 1;
+  const granularity = chooseGranularity(dayCount);
   const startCounts = countByDay(studies.map(getStartDate));
   const completionCounts = countByDay(
     studies.filter(isCompleted).map(getCompletionDate),
   );
-  const days = [];
+  const buckets = new Map();
+
   for (let time = fromTime; time <= toTime; time += DAY_MS) {
     const dayKey = toDayKey(time);
-    days.push({
-      key: dayKey,
-      label: formatDayLabel(time),
-      started: startCounts.get(dayKey) ?? 0,
-      completed: completionCounts.get(dayKey) ?? 0,
-    });
+    const bucketTime = getBucketTime(time, granularity);
+    if (!buckets.has(bucketTime)) {
+      buckets.set(bucketTime, {
+        label: formatBucketLabel(bucketTime, granularity),
+        started: 0,
+        completed: 0,
+      });
+    }
+    const bucket = buckets.get(bucketTime);
+    bucket.started += startCounts.get(dayKey) ?? 0;
+    bucket.completed += completionCounts.get(dayKey) ?? 0;
   }
-  return days;
+
+  return { granularity, buckets: [...buckets.values()] };
+}
+
+function buildYearStatusCounts(startedStudies) {
+  const completed = countWhere(startedStudies, isCompleted);
+  const awaiting = countWhere(startedStudies, hasStatus(AWAITING_STATUSES));
+  return [
+    { label: "Completed", value: completed },
+    { label: "Awaiting results", value: awaiting },
+    { label: "Other", value: startedStudies.length - completed - awaiting },
+  ];
 }
 
 function buildYearly(studies) {
-  return getRecentYears(studies).map((year) => ({
-    label: String(year),
-    started: countWhere(studies, isStarted(year)),
-    completed: countWhere(studies, isCompletedIn(year)),
-  }));
+  return getRecentYears(studies).map((year) => {
+    const startedStudies = studies.filter(isStarted(year));
+    return {
+      label: String(year),
+      started: startedStudies.length,
+      completed: countWhere(studies, isCompletedIn(year)),
+      statusCounts: buildYearStatusCounts(startedStudies),
+    };
+  });
 }
 
 function buildTestingProcess(studies) {
@@ -181,6 +230,15 @@ function buildTestingProcess(studies) {
   };
 }
 
+function buildStatusLegend(total, completed, awaiting) {
+  const other = total - completed - awaiting;
+  return [
+    { label: "Completed", count: completed, percent: percentOf(completed, total) },
+    { label: "Awaiting results", count: awaiting, percent: percentOf(awaiting, total) },
+    { label: "Other", count: other, percent: percentOf(other, total) },
+  ];
+}
+
 function buildParticipants(studies) {
   const withEnrollment = studies.filter((study) => getEnrollment(study) !== null);
   return {
@@ -196,14 +254,11 @@ export function buildDashboard(studies, range) {
 
   return {
     summary: buildSummary(studies),
-    daily: buildDaily(studies, range),
+    timeline: buildTimeline(studies, range),
     yearly: buildYearly(studies),
     testedDrugs: {
       total,
-      legend: [
-        { label: "Completed", percent: percentOf(completed, total) },
-        { label: "Awaiting results", percent: percentOf(awaiting, total) },
-      ],
+      legend: buildStatusLegend(total, completed, awaiting),
     },
     completedTotal: completed,
     testingProcess: buildTestingProcess(studies),

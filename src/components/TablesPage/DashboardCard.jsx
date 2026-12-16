@@ -1,6 +1,12 @@
-export default function DashboardCard({ title, subtitle, action, children }) {
+export default function DashboardCard({
+  title,
+  subtitle,
+  action,
+  className,
+  children,
+}) {
   return (
-    <section className="dashboard-card">
+    <section className={`dashboard-card${className ? ` ${className}` : ""}`}>
       <header className="dashboard-card__header">
         <div>
           <h2 className="dashboard-card__title">{title}</h2>

@@ -2,6 +2,7 @@ const CHART_WIDTH = 600;
 const CHART_HEIGHT = 200;
 const CHART_PADDING = 12;
 const DONUT_RADIUS = 40;
+const BAR_CORNER_RADIUS = 3;
 const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
 
 function getMaxValue(values) {
@@ -19,7 +20,13 @@ function getXPosition(index, count) {
   return CHART_PADDING + index * step;
 }
 
-export function LineChart({ labels, series, ariaLabel, gridLines = false }) {
+export function LineChart({
+  labels,
+  series,
+  ariaLabel,
+  gridLines = false,
+  gridStep = 1,
+}) {
   const maxValue = getMaxValue(series.flatMap((line) => line.values));
   const pointCount = series[0]?.values.length ?? 0;
 
@@ -33,21 +40,25 @@ export function LineChart({ labels, series, ariaLabel, gridLines = false }) {
         preserveAspectRatio="none"
       >
         {gridLines &&
-          Array.from({ length: pointCount }, (_, index) => (
-            <line
-              key={index}
-              className="dashboard-chart__grid"
-              x1={getXPosition(index, pointCount)}
-              x2={getXPosition(index, pointCount)}
-              y1={0}
-              y2={CHART_HEIGHT}
-            />
-          ))}
+          Array.from({ length: pointCount }, (_, index) => index)
+            .filter((index) => index % gridStep === 0)
+            .map((index) => (
+              <line
+                key={index}
+                className="dashboard-chart__grid"
+                x1={getXPosition(index, pointCount)}
+                x2={getXPosition(index, pointCount)}
+                y1={0}
+                y2={CHART_HEIGHT}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
         {series.map((line) => (
           <polyline
             key={line.label}
             className={`dashboard-chart__line${line.dashed ? " dashboard-chart__line--dashed" : ""}`}
             style={{ stroke: line.color }}
+            vectorEffect="non-scaling-stroke"
             points={line.values
               .map((value, index) =>
                 `${getXPosition(index, line.values.length)},${getYPosition(value, maxValue)}`,
@@ -65,8 +76,17 @@ export function LineChart({ labels, series, ariaLabel, gridLines = false }) {
   );
 }
 
+function getStackRanges(segments) {
+  return segments.reduce((ranges, segment) => {
+    const from = ranges.length > 0 ? ranges[ranges.length - 1].to : 0;
+    return [...ranges, { ...segment, from, to: from + segment.value }];
+  }, []);
+}
+
 export function BarChart({ bars, ariaLabel }) {
-  const maxValue = getMaxValue(bars.map((bar) => bar.value));
+  const maxValue = getMaxValue(
+    bars.map((bar) => bar.segments.reduce((sum, segment) => sum + segment.value, 0)),
+  );
   const barWidth = CHART_WIDTH / bars.length;
 
   return (
@@ -78,21 +98,42 @@ export function BarChart({ bars, ariaLabel }) {
         className="dashboard-chart__svg"
         preserveAspectRatio="none"
       >
-        {bars.map((bar, index) => {
-          const top = getYPosition(bar.value, maxValue);
-          return (
-            <rect
-              key={bar.label}
-              className="dashboard-chart__bar"
-              x={index * barWidth + barWidth * 0.25}
-              y={top}
-              width={barWidth * 0.5}
-              height={CHART_HEIGHT - CHART_PADDING - top}
-            />
-          );
-        })}
+        {bars.map((bar, index) => (
+          <line
+            key={`grid-${bar.label}`}
+            className="dashboard-chart__grid"
+            x1={index * barWidth + barWidth / 2}
+            x2={index * barWidth + barWidth / 2}
+            y1={0}
+            y2={CHART_HEIGHT}
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {bars.map((bar, index) =>
+          getStackRanges(bar.segments)
+            .filter((segment) => segment.value > 0)
+            .map((segment) => {
+              const top = getYPosition(segment.to, maxValue);
+              const bottom = getYPosition(segment.from, maxValue);
+              return (
+                <rect
+                  key={`${bar.label}-${segment.label}`}
+                  className="dashboard-chart__bar"
+                  style={{ fill: segment.color }}
+                  x={index * barWidth + barWidth * 0.25}
+                  y={top}
+                  width={barWidth * 0.5}
+                  height={bottom - top}
+                  rx={BAR_CORNER_RADIUS}
+                />
+              );
+            }),
+        )}
       </svg>
-      <div className="dashboard-chart__labels">
+      <div
+        className="dashboard-chart__labels dashboard-chart__labels--bars"
+        style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}
+      >
         {bars.map((bar) => (
           <span key={bar.label}>{bar.label}</span>
         ))}

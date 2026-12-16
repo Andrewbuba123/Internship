@@ -7,6 +7,7 @@ import {
 } from "../../utils/dashboard";
 import DashboardCard from "./DashboardCard";
 import { BarChart, DonutChart, LineChart } from "./DashboardCharts";
+import DateRangePicker from "./DateRangePicker";
 import awaitingBg from "../../assets/icons/awaiting-bg.svg";
 import awaitingStar from "../../assets/icons/awaiting-star.svg";
 import onHoldBg from "../../assets/icons/on-hold-bg.svg";
@@ -26,6 +27,8 @@ const CHART_COLORS = {
 };
 
 const PHASE_COLORS = ["#9bb8f5", "#6b93f0", "#3b6ef6", "#1a5fb4"];
+
+const STATUS_LEGEND_COLORS = ["#3b6ef6", "#9bb8f5", "#d0d5e0"];
 
 const SUMMARY_ICONS = {
   awaiting: {
@@ -50,9 +53,6 @@ const SUMMARY_ICONS = {
 
 function SummaryIcon({ id }) {
   const icon = SUMMARY_ICONS[id];
-  if (!icon) {
-    return <span className="tables-summary__dot" aria-hidden="true" />;
-  }
   return (
     <span className="tables-summary__icon" aria-hidden="true">
       <img className="tables-summary__icon-bg" src={icon.background} alt="" />
@@ -106,49 +106,33 @@ function Legend({ items }) {
   );
 }
 
-function DateRangeInputs({ range, bounds, onChange }) {
-  const handleFromChange = (event) => {
-    const { value } = event.target;
-    if (!value) return;
-    onChange({ from: value, to: value > range.to ? value : range.to });
-  };
-
-  const handleToChange = (event) => {
-    const { value } = event.target;
-    if (!value) return;
-    onChange({ from: value < range.from ? value : range.from, to: value });
-  };
-
-  return (
-    <div className="tables-date-range">
-      <input
-        type="date"
-        className="tables-date-input"
-        aria-label="From date"
-        value={range.from}
-        min={bounds?.min}
-        max={bounds?.max}
-        onChange={handleFromChange}
-      />
-      <span className="tables-date-range__separator">–</span>
-      <input
-        type="date"
-        className="tables-date-input"
-        aria-label="To date"
-        value={range.to}
-        min={bounds?.min}
-        max={bounds?.max}
-        onChange={handleToChange}
-      />
-    </div>
-  );
-}
-
 function pickAxisLabels(days) {
   const lastIndex = days.length - 1;
   const middleIndex = Math.floor(lastIndex / 2);
   return days.map((day, index) =>
     index === 0 || index === middleIndex || index === lastIndex ? day.label : "",
+  );
+}
+
+const GRANULARITY_NOTES = {
+  day: "Grouped by day",
+  week: "Grouped by week",
+  month: "Grouped by month",
+};
+
+function ChartLegend({ granularity }) {
+  return (
+    <div className="tables-chart-legend">
+      <span className="tables-chart-legend__item">
+        <span className="tables-chart-legend__line tables-chart-legend__line--solid" />
+        Started: studies with a start date in the period
+      </span>
+      <span className="tables-chart-legend__item">
+        <span className="tables-chart-legend__line tables-chart-legend__line--dotted" />
+        Completed: studies finished in the period
+      </span>
+      <span className="tables-chart-legend__note">{GRANULARITY_NOTES[granularity]}</span>
+    </div>
   );
 }
 
@@ -167,8 +151,9 @@ function DashboardContent({ dashboard, range, bounds, onRangeChange }) {
           <DashboardCard
             title="Total tests"
             subtitle="Testing results received in all areas"
+            className="dashboard-card--plain"
             action={
-              <DateRangeInputs
+              <DateRangePicker
                 range={range}
                 bounds={bounds}
                 onChange={onRangeChange}
@@ -176,23 +161,23 @@ function DashboardContent({ dashboard, range, bounds, onRangeChange }) {
             }
           >
             <LineChart
-              labels={pickAxisLabels(dashboard.daily)}
+              labels={pickAxisLabels(dashboard.timeline.buckets)}
               ariaLabel={`Tests from ${range.from} to ${range.to}`}
-              gridLines
               series={[
                 {
                   label: "Started",
                   color: CHART_COLORS.started,
-                  values: dashboard.daily.map((day) => day.started),
+                  values: dashboard.timeline.buckets.map((bucket) => bucket.started),
                 },
                 {
                   label: "Completed",
                   color: CHART_COLORS.completed,
                   dashed: true,
-                  values: dashboard.daily.map((day) => day.completed),
+                  values: dashboard.timeline.buckets.map((bucket) => bucket.completed),
                 },
               ]}
             />
+            <ChartLegend granularity={dashboard.timeline.granularity} />
           </DashboardCard>
         </div>
 
@@ -206,14 +191,18 @@ function DashboardContent({ dashboard, range, bounds, onRangeChange }) {
               ariaLabel="Studies started by year"
               bars={dashboard.yearly.map((year) => ({
                 label: year.label,
-                value: year.started,
+                segments: year.statusCounts.map((status, index) => ({
+                  label: status.label,
+                  value: status.value,
+                  color: STATUS_LEGEND_COLORS[index],
+                })),
               }))}
             />
             <Legend
               items={dashboard.testedDrugs.legend.map((item, index) => ({
-                ...item,
-                value: `${item.percent}%`,
-                color: index === 0 ? CHART_COLORS.primary : CHART_COLORS.secondary,
+                label: item.label,
+                value: `${item.count} · ${item.percent}%`,
+                color: STATUS_LEGEND_COLORS[index],
               }))}
             />
           </DashboardCard>
@@ -226,6 +215,7 @@ function DashboardContent({ dashboard, range, bounds, onRangeChange }) {
             <LineChart
               labels={yearLabels}
               ariaLabel="Started and completed studies by year"
+              gridLines
               series={[
                 {
                   label: "Started",
@@ -237,6 +227,12 @@ function DashboardContent({ dashboard, range, bounds, onRangeChange }) {
                   color: CHART_COLORS.secondary,
                   values: dashboard.yearly.map((year) => year.completed),
                 },
+              ]}
+            />
+            <Legend
+              items={[
+                { label: "Started by year", color: CHART_COLORS.primary },
+                { label: "Completed by year", color: CHART_COLORS.secondary },
               ]}
             />
           </DashboardCard>
@@ -281,7 +277,7 @@ export default function TablesPage() {
   const { data, isLoading, error } = useGetStudiesQuery();
   const studies = useMemo(() => data ?? [], [data]);
   const bounds = useMemo(() => getDateBounds(studies), [studies]);
-  const defaultRange = useMemo(() => getDefaultRange(studies), [studies]);
+  const defaultRange = useMemo(() => getDefaultRange(), []);
   const [customRange, setCustomRange] = useState(null);
   const range = customRange ?? defaultRange;
   const dashboard = useMemo(
